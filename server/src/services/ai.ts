@@ -28,7 +28,16 @@ import { slotsOverlap } from './invigilators';
  * answers from the same data snapshot so the product keeps working.
  */
 
-export const AI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const DEFAULT_AI_MODEL = 'gemini-3.5-flash-lite';
+
+/**
+ * Tried in order when the configured model has been retired upstream. Google
+ * answers with HTTP 404 ("no longer available to new users") for models it has
+ * closed to new keys, so the assistant keeps working without a redeploy.
+ */
+const RETIRED_MODEL_FALLBACKS = ['gemini-3.5-flash', 'gemini-flash-latest'];
+
+export const AI_MODEL = (process.env.GEMINI_MODEL || '').trim() || DEFAULT_AI_MODEL;
 
 export function aiStatus() {
   const configured = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().length > 0);
@@ -493,9 +502,13 @@ function systemPrompt(snapshot: Snapshot): string {
 
 const GEMINI_TIMEOUT_MS = 45_000;
 
-async function callGemini(messages: ChatMessage[], snapshot: Snapshot): Promise<string> {
+async function requestGemini(
+  model: string,
+  messages: ChatMessage[],
+  snapshot: Snapshot,
+): Promise<string> {
   const key = process.env.GEMINI_API_KEY!.trim();
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
   const contents = messages.slice(-12).map((m) => ({
     role: m.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: m.content }],
@@ -557,6 +570,33 @@ async function callGemini(messages: ChatMessage[], snapshot: Snapshot): Promise<
   return text;
 }
 
+/** True when Gemini rejected the model NAME rather than the request itself. */
+function isRetiredModel(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : '';
+  return /responded 404/.test(message) || /no longer available|not found/i.test(message);
+}
+
+async function callGemini(
+  messages: ChatMessage[],
+  snapshot: Snapshot,
+): Promise<{ text: string; model: string }> {
+  const candidates = [AI_MODEL, ...RETIRED_MODEL_FALLBACKS.filter((m) => m !== AI_MODEL)];
+  let lastError: unknown = null;
+
+  for (const model of candidates) {
+    try {
+      return { text: await requestGemini(model, messages, snapshot), model };
+    } catch (error) {
+      lastError = error;
+      // Only a retired/unknown model is worth retrying under a different name.
+      // Quota, auth and timeout failures would fail identically on every model.
+      if (!isRetiredModel(error)) throw error;
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error('Gemini request failed');
+}
+
 
 export async function askAssistant(messages: ChatMessage[]): Promise<{
   reply: string;
@@ -570,8 +610,8 @@ export async function askAssistant(messages: ChatMessage[]): Promise<{
 
   if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().length > 0) {
     try {
-      const reply = await callGemini(messages, snapshot);
-      return { reply, mode: 'gemini', model: AI_MODEL };
+      const { text, model } = await callGemini(messages, snapshot);
+      return { reply: text, mode: 'gemini', model };
     } catch (error) {
       const reason = error instanceof Error ? error.message : 'Unknown error';
       const friendly = /responded 429/.test(reason)
