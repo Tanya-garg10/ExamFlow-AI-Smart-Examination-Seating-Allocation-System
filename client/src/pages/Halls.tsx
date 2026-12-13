@@ -1,3 +1,4 @@
+import { useIntent } from '../lib/useIntent';
 import { useMemo, useState } from 'react';
 import {
   Building2,
@@ -120,6 +121,8 @@ export function Halls() {
     setFormError(null);
     setFormOpen(true);
   }
+
+  useIntent({ create: openCreate });
 
   function openEdit(hall: Hall) {
     setEditing(hall);

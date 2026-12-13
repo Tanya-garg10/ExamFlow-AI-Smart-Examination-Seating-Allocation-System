@@ -1,3 +1,4 @@
+import { useIntent } from '../lib/useIntent';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -144,6 +145,8 @@ export function Examinations() {
     setFormError(null);
     setFormOpen(true);
   }
+
+  useIntent({ create: openCreate });
 
   function openEdit(exam: Examination) {
     setEditing(exam);
@@ -551,7 +554,7 @@ export function Examinations() {
                       <span
                         className={cn(
                           'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-                          checked ? 'border-violet-400 bg-violet-500 text-white' : 'border-white/25',
+                          checked ? 'border-violet-400 bg-violet-500 text-snow' : 'border-white/25',
                         )}
                       >
                         {checked ? <CheckCircle2 className="h-3 w-3" /> : null}
@@ -716,7 +719,7 @@ export function Examinations() {
                         <span
                           className={cn(
                             'flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border',
-                            checked ? 'border-violet-400 bg-violet-500 text-white' : 'border-white/25',
+                            checked ? 'border-violet-400 bg-violet-500 text-snow' : 'border-white/25',
                           )}
                         >
                           {checked ? <CheckCircle2 className="h-2.5 w-2.5" /> : null}

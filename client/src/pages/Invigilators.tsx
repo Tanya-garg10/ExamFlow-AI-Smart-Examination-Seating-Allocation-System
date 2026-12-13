@@ -1,3 +1,4 @@
+import { useIntent } from '../lib/useIntent';
 import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
@@ -112,6 +113,8 @@ export function Invigilators() {
     setFormError(null);
     setFormOpen(true);
   }
+
+  useIntent({ create: openCreate });
 
   function openEdit(person: Invigilator) {
     setEditing(person);

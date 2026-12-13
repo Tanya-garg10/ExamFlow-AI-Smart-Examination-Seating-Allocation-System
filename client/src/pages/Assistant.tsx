@@ -209,7 +209,7 @@ export function Assistant() {
                     className={cn(
                       'max-w-[85%] rounded-2xl px-3.5 py-2.5',
                       message.role === 'user'
-                        ? 'rounded-br-md bg-violet-500 text-white'
+                        ? 'rounded-br-md bg-violet-500 text-snow'
                         : 'rounded-bl-md border border-white/[0.07] bg-white/[0.03]',
                     )}
                   >

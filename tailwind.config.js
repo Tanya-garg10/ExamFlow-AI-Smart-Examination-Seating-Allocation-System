@@ -4,43 +4,36 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Light theme: legacy dark-theme token names are remapped so every page inherits the new look.
+        white: 'rgb(var(--fg) / <alpha-value>)',
+        snow: '#FFFFFF',
         ink: {
-          950: '#070810',
-          900: '#0A0C14',
-          850: '#0E111A',
-          800: '#121620',
-          750: '#171C28',
-          700: '#1E2433',
-          600: '#2A3245',
-          500: '#3A4459',
+          950: '#FAF8F5',
+          900: '#F5F2EC',
+          850: '#FFFFFF',
+          800: '#F8F6F2',
+          750: '#F0EDE6',
+          700: '#E7E3DA',
+          600: '#D9D4C9',
+          500: '#BDB7AA',
         },
+        lav: { 50: '#F6F3FF', 100: '#EEE9FF', 200: '#DDD4FF' },
         violet: {
-          400: '#9C82FF',
-          500: '#7C5CFF',
-          600: '#6841F5',
+          300: '#7C62E8',
+          400: '#5B3FD9',
+          500: '#5B45E0',
+          600: '#4B34C7',
         },
-        cyan: {
-          300: '#67E8F9',
-          400: '#22D3EE',
-          500: '#06B6D4',
-        },
-        mint: {
-          400: '#34D399',
-          500: '#10B981',
-        },
-        amber: {
-          400: '#FBBF24',
-        },
-        rose: {
-          400: '#FB7185',
-          500: '#F43F5E',
-        },
+        cyan: { 300: '#0E7490', 400: '#0891B2', 500: '#0E7490' },
+        mint: { 400: '#047857', 500: '#10B981' },
+        amber: { 400: '#B45309' },
+        rose: { 400: '#DC2626', 500: '#E11D48' },
         mist: {
-          100: '#EEF0F7',
-          200: '#D7DBE7',
-          300: '#AEB6C9',
-          400: '#8A93A8',
-          500: '#6B7488',
+          100: '#17171C',
+          200: '#2B2B33',
+          300: '#50505C',
+          400: '#6B6B78',
+          500: '#8A8A96',
         },
       },
       fontFamily: {
@@ -49,8 +42,8 @@ export default {
         mono: ['JetBrains Mono', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(124,92,255,0.25), 0 18px 40px -18px rgba(124,92,255,0.55)',
-        panel: '0 1px 0 0 rgba(255,255,255,0.04) inset, 0 24px 48px -32px rgba(0,0,0,0.9)',
+        glow: '0 0 0 1px rgba(91,69,224,0.2), 0 18px 40px -18px rgba(91,69,224,0.4)',
+        panel: '0 1px 2px rgba(23,23,28,0.04), 0 8px 24px -12px rgba(23,23,28,0.08)',
       },
       keyframes: {
         'fade-up': {

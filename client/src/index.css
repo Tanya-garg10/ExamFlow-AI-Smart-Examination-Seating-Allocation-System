@@ -4,7 +4,8 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --fg: 23 23 28;
   }
 
   * {
@@ -20,15 +21,11 @@
   body {
     @apply bg-ink-950 text-mist-100 antialiased;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
-    background-image:
-      radial-gradient(900px 520px at 12% -8%, rgba(124, 92, 255, 0.14), transparent 62%),
-      radial-gradient(760px 460px at 92% 0%, rgba(34, 211, 238, 0.09), transparent 60%);
-    background-attachment: fixed;
+
   }
 
   ::selection {
-    background: rgba(124, 92, 255, 0.35);
-    color: #fff;
+    background: rgba(91, 69, 224, 0.22);
   }
 
   ::-webkit-scrollbar {
@@ -39,29 +36,29 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #232a3b;
+    background: #D9D4C9;
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #33405a;
+    background: #BDB7AA;
     background-clip: content-box;
   }
 
   :focus-visible {
-    outline: 2px solid rgba(124, 92, 255, 0.65);
+    outline: 2px solid rgba(91, 69, 224, 0.6);
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-white/[0.06] bg-ink-850/80 shadow-panel backdrop-blur-sm;
+    @apply rounded-2xl border border-white/[0.06] bg-ink-850 shadow-panel;
   }
 
   .panel-interactive {
-    @apply panel transition duration-200 hover:border-violet-500/30 hover:bg-ink-800/80;
+    @apply panel transition duration-200 hover:-translate-y-px hover:border-violet-500/30 hover:shadow-[0_12px_32px_-16px_rgba(91,69,224,0.35)];
   }
 
   .btn {
@@ -70,7 +67,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-violet-500 text-white shadow-[0_10px_30px_-14px_rgba(124,92,255,0.9)]
+    @apply btn bg-violet-500 text-snow shadow-[0_10px_30px_-14px_rgba(91,69,224,0.55)]
       hover:bg-violet-400 active:scale-[0.985];
   }
 
@@ -95,7 +92,7 @@
   }
 
   .input {
-    @apply w-full rounded-xl border border-white/10 bg-ink-900/80 px-3 py-2 text-sm text-mist-100
+    @apply w-full rounded-xl border border-white/10 bg-ink-850 px-3 py-2 text-sm text-mist-100
       placeholder:text-mist-500 transition focus:border-violet-500/60 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
   }
 
@@ -143,7 +140,7 @@
     @apply w-full min-w-[640px] border-collapse text-sm;
   }
   .data-table thead th {
-    @apply sticky top-0 z-10 whitespace-nowrap border-b border-white/[0.08] bg-ink-850/95 px-3 py-2.5 text-left
+    @apply sticky top-0 z-10 whitespace-nowrap border-b border-white/[0.08] bg-ink-800 px-3 py-2.5 text-left
       text-[11px] font-semibold uppercase tracking-[0.07em] text-mist-400 backdrop-blur;
   }
   .data-table tbody td {
@@ -161,7 +158,7 @@
       transition duration-150 hover:bg-white/[0.05] hover:text-mist-100;
   }
   .nav-link-active {
-    @apply bg-violet-500/[0.12] text-mist-100;
+    @apply bg-lav-100 text-violet-400;
   }
   .nav-link-active::before {
     content: '';

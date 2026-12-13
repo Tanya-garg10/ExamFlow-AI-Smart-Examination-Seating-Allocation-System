@@ -1,3 +1,4 @@
+import { useIntent } from '../lib/useIntent';
 import { useMemo, useRef, useState } from 'react';
 import Papa from 'papaparse';
 import {
@@ -123,6 +124,8 @@ export function Students() {
     setFieldErrors({});
     setFormOpen(true);
   }
+
+  useIntent({ create: openCreate, import: () => { setImportOpen(true); setImportResult(null); setImportError(null); } });
 
   function openEdit(student: Student) {
     setEditing(student);

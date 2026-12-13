@@ -73,7 +73,7 @@ export function CardHeader({
     <div className={cn('flex flex-wrap items-start justify-between gap-3 px-5 pt-4', className)}>
       <div className="flex items-start gap-3">
         {icon ? (
-          <span className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-violet-400">
+          <span className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.07] bg-lav-50 text-violet-400">
             {icon}
           </span>
         ) : null}
@@ -376,13 +376,13 @@ export function Modal({
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div className="absolute inset-0 animate-fade-in bg-ink-950/80 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 animate-fade-in bg-mist-100/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         className={cn(
-          'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-white/[0.08] bg-ink-850 shadow-2xl animate-fade-up sm:rounded-2xl',
+          'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-white/[0.08] bg-ink-850 shadow-[0_24px_64px_-16px_rgba(23,23,28,0.35)] animate-fade-up sm:rounded-2xl',
           widths[size],
         )}
       >
@@ -481,10 +481,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           {
             key: toast.id,
             className: cn(
-              'pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[12.5px] shadow-2xl backdrop-blur animate-fade-up',
-              toast.tone === 'success' && 'border-mint-500/30 bg-[#0b1f1a]/95 text-mint-400',
-              toast.tone === 'error' && 'border-rose-500/30 bg-[#201016]/95 text-rose-400',
-              toast.tone === 'info' && 'border-violet-500/30 bg-[#141126]/95 text-mist-200',
+              'pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[12.5px] shadow-[0_12px_32px_-12px_rgba(23,23,28,0.3)] animate-fade-up',
+              toast.tone === 'success' && 'border-mint-500/30 bg-ink-850 text-mint-400',
+              toast.tone === 'error' && 'border-rose-500/30 bg-ink-850 text-rose-400',
+              toast.tone === 'info' && 'border-violet-500/30 bg-ink-850 text-mist-200',
             ),
           },
           toast.tone === 'success'
