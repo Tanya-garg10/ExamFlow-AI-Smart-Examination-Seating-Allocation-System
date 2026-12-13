@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: examflow-ai
+    runtime: docker
+    plan: starter # persistent disks need a paid plan
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /app/data
+      - key: GEMINI_API_KEY
+        sync: false # set in the Render dashboard (optional)
+    disk:
+      name: examflow-data
+      mountPath: /app/data
+      sizeGB: 1
