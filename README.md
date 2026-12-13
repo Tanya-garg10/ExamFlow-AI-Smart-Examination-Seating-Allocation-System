@@ -95,7 +95,7 @@ Mount `/app/data` (or set `DATA_DIR` / `DB_FILE`) so the database survives conta
 | --- | --- | --- |
 | `PORT` | `4000` | API + SPA port |
 | `GEMINI_API_KEY` | _(empty)_ | Enables the Gemini assistant. Empty ⇒ local analyst mode. |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Any Gemini model your key can access |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Any Gemini model your key can access. A retired model (HTTP 404) falls back automatically. |
 | `DATA_DIR` | `./data` | Database directory |
 | `DB_FILE` | `./data/examflow.db` | Exact database file path |
 
